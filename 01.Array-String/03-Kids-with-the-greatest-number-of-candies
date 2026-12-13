@@ -1,0 +1,17 @@
+class Solution:
+    def kidsWithCandies(self, candies, extraCandies):
+        greatest = candies[0]
+
+        for candy in candies:
+            if candy > greatest:
+                greatest = candy
+
+        result = []
+
+        for candy in candies:
+            if candy + extraCandies >= greatest:
+                result.append(True)
+            else:
+                result.append(False)
+
+        return result
