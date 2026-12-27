@@ -1,21 +1,25 @@
 class Solution:
     def closeStrings(self, word1: str, word2: str) -> bool:
-        if set(word1) != set(word2):
+        if len(word1) != len(word2):
             return False
 
-        count1 = {}
-        count2 = {}
+        a = {}
+        b = {}
 
         for char in word1:
-            if char in count1:
-                count1[char] += 1
+            if char in a:
+                a[char] += 1
             else:
-                count1[char] = 1
+                a[char] = 1
 
         for char in word2:
-            if char in count2:
-                count2[char] += 1
+            if char in b:
+                b[char] += 1
             else:
-                count2[char] = 1
+                b[char] = 1
 
-        return sorted(count1.values()) == sorted(count2.values())
+        for char in a:
+            if char not in b:
+                return False
+
+        return sorted(a.values()) == sorted(b.values())
