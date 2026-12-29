@@ -13,4 +13,4 @@ class Solution:
 
             return left or right
 
-        return dfs(root)
+        return dfs(root) 
