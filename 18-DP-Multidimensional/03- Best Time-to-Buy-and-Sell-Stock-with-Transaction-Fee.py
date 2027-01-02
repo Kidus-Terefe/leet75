@@ -3,11 +3,8 @@ class Solution:
         cash = 0
         hold = -prices[0]
 
-        for price in prices:
-            if hold + price - fee > cash:
-                cash = hold + price - fee
-
-            if cash - price > hold:
-                hold = cash - price
+        for price in prices[1:]:
+            cash = max(cash, hold + price - fee)
+            hold = max(hold, cash - price)
 
         return cash
