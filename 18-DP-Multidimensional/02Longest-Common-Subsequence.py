@@ -1,15 +1,18 @@
 class Solution:
     def longestCommonSubsequence(self, text1: str, text2: str) -> int:
-        m = len(text1)
-        n = len(text2)
+        dp = [0] * (len(text2) + 1)
 
-        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for a in text1:
+            diagonal = 0
 
-        for i in range(1, m + 1):
-            for j in range(1, n + 1):
-                if text1[i-1] == text2[j-1]:
-                    dp[i][j] = dp[i-1][j-1] + 1
-                else:
-                    dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+            for j, b in enumerate(text2, 1):
+                above = dp[j]
 
-        return dp[m][n]
+                if a == b:
+                    dp[j] = diagonal + 1
+                elif dp[j-1] > above:
+                    dp[j] = dp[j-1]
+
+                diagonal = above
+
+        return dp[-1]
